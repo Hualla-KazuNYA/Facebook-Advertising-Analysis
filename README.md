@@ -147,3 +147,38 @@ python src/01_data_inspection.py
 python src/02_data_cleaning.py
 python src/03_kpi_analysis.py
 ```
+## 数据准备
+
+本项目使用 Facebook 广告转化数据集 `KAG_conversion_data.csv`。
+
+由于数据文件未包含在 GitHub 仓库中，运行项目前需要自行准备数据，并将 CSV 文件放置于以下目录：
+
+```text
+data/
+└── raw/
+    └── KAG_conversion_data.csv
+```
+
+## 运行步骤
+
+请先安装项目依赖：
+
+```bash
+pip install -r requirements.txt
+```
+
+然后按照以下顺序运行分析脚本：
+
+```bash
+python src/01_data_inspection.py
+python src/02_data_cleaning.py
+python src/03_kpi_analysis.py
+python src/04_campaign_analysis.py
+python src/05_audience_analysis.py
+python src/06_visualization.py
+python src/07_statistical_analysis.py
+python src/08_age_statistical_analysis.py
+python src/09_age_pairwise_analysis.py
+```
+
+运行完成后，清洗后的数据和分析结果将保存至 `data/processed/`，可视化图表将保存至 `outputs/figures/`。
