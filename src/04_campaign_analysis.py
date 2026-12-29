@@ -1,12 +1,8 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
 
-# =====================================
-# 1. 读取数据
-# =====================================
-
+#读取数据
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DATA_PATH = (
@@ -18,10 +14,7 @@ DATA_PATH = (
 
 df = pd.read_csv(DATA_PATH)
 
-# =====================================
-# 2. 按广告计划分组
-# =====================================
-
+#按广告计划分组
 campaign_analysis = df.groupby(
     "xyz_campaign_id"
 ).agg(
@@ -33,9 +26,7 @@ campaign_analysis = df.groupby(
     ad_count=("ad_id", "nunique")
 ).reset_index()
 
-# =====================================
-# 3. 计算广告核心指标
-# =====================================
+#计算广告核心指标
 
 campaign_analysis["CTR"] = (
     campaign_analysis["clicks"]
@@ -65,10 +56,7 @@ campaign_analysis["CPA"] = np.where(
     np.nan
 )
 
-# =====================================
-# 4. 输出分析结果
-# =====================================
-
+#输出分析结果
 print("=" * 60)
 print("广告计划效果对比分析")
 print("=" * 60)
@@ -77,9 +65,7 @@ print(
     campaign_analysis.round(2).to_string(index=False)
 )
 
-# =====================================
-# 5. 找出表现最好的广告计划
-# =====================================
+#找出表现最好的广告计划
 
 best_ctr = campaign_analysis.loc[
     campaign_analysis["CTR"].idxmax()
@@ -89,7 +75,7 @@ best_cpa = campaign_analysis.loc[
     campaign_analysis["CPA"].idxmin()
 ]
 
-print("\n===== 分析结论 =====")
+print("\n===分析结论===")
 
 print(
     "点击率最高的广告计划：",
@@ -101,10 +87,7 @@ print(
     best_cpa["xyz_campaign_id"]
 )
 
-# =====================================
-# 6. 保存结果
-# =====================================
-
+# 保存结果
 OUTPUT_PATH = (
     PROJECT_ROOT
     / "data"

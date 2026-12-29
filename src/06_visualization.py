@@ -1,12 +1,9 @@
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 
-# =====================================
 # 1. 设置路径
-# =====================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,9 +26,7 @@ df = pd.read_csv(DATA_PATH)
 # 设置绘图风格
 sns.set_theme(style="whitegrid")
 
-# =====================================
 # 2. 广告计划分析
-# =====================================
 
 campaign = df.groupby("xyz_campaign_id").agg(
     impressions=("Impressions", "sum"),
@@ -51,9 +46,7 @@ campaign["CPA"] = (
     / campaign["conversions"].replace(0, float("nan"))
 )
 
-# =====================================
 # 图1：广告计划点击率对比
-# =====================================
 
 plt.figure(figsize=(9, 5))
 
@@ -76,9 +69,7 @@ plt.savefig(
 
 plt.show()
 
-# =====================================
 # 图2：广告计划获批转化成本
-# =====================================
 
 plt.figure(figsize=(9, 5))
 
@@ -101,9 +92,7 @@ plt.savefig(
 
 plt.show()
 
-# =====================================
 # 图3：不同年龄段的转化表现
-# =====================================
 
 age = df.groupby("age").agg(
     clicks=("Clicks", "sum"),
@@ -137,9 +126,7 @@ plt.savefig(
 
 plt.show()
 
-# =====================================
-# 图4：不同性别的广告表现
-# =====================================
+#图4：不同性别的广告表现
 
 gender = df.groupby("gender").agg(
     clicks=("Clicks", "sum"),

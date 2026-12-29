@@ -1,23 +1,36 @@
-
 import pandas as pd
 from scipy.stats import mannwhitneyu
 from statsmodels.stats.multitest import multipletests
 from itertools import combinations
+from pathlib import Path
 
-# 1. 读取数据
-df = pd.read_csv("data/processed/advertising_cleaned.csv")
+#读取数据
 
-# 2. 计算广告记录点击率
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DATA_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "advertising_cleaned.csv"
+)
+
+df = pd.read_csv(DATA_PATH)
+
+#计算广告记录点击率
+
 df = df[df["Impressions"] > 0].copy()
 df["Ad_CTR"] = df["Clicks"] / df["Impressions"]
 
-# 3. 按年龄分组
+#按年龄分组
+
 age_groups = {
     age: group["Ad_CTR"].values
     for age, group in df.groupby("age")
 }
 
-# 4. 两两比较
+#两两比较
+
 results = []
 
 for age1, age2 in combinations(age_groups.keys(), 2):
@@ -40,7 +53,8 @@ for age1, age2 in combinations(age_groups.keys(), 2):
         "原始P值": p_value
     })
 
-# 5. Holm 多重比较校正
+#Holm 多重比较校正
+
 results_df = pd.DataFrame(results)
 
 reject, corrected_p, _, _ = multipletests(
@@ -52,14 +66,23 @@ reject, corrected_p, _, _ = multipletests(
 results_df["校正后P值"] = corrected_p
 results_df["是否显著"] = reject
 
-# 6. 输出结果
+#输出结果
+
 print("========== 年龄组两两比较 ==========")
 
 print(results_df.to_string(index=False))
 
-# 7. 保存结果
+#保存结果
+
+OUTPUT_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "age_pairwise_analysis.csv"
+)
+
 results_df.to_csv(
-    "data/processed/age_pairwise_analysis.csv",
+    OUTPUT_PATH,
     index=False,
     encoding="utf-8-sig"
 )

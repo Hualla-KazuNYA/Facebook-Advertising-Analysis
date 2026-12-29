@@ -1,12 +1,8 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
 
-# =====================================
-# 1. 读取数据
-# =====================================
-
+#读取数据
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DATA_PATH = (
@@ -18,9 +14,7 @@ DATA_PATH = (
 
 df = pd.read_csv(DATA_PATH)
 
-# =====================================
-# 2. 年龄段分析
-# =====================================
+#年龄段分析
 
 age_analysis = df.groupby("age").agg(
     impressions=("Impressions", "sum"),
@@ -67,10 +61,7 @@ print("=" * 50)
 
 print(age_analysis.round(2).to_string(index=False))
 
-# =====================================
-# 3. 性别分析
-# =====================================
-
+#性别分析
 gender_analysis = df.groupby("gender").agg(
     impressions=("Impressions", "sum"),
     clicks=("Clicks", "sum"),
@@ -114,10 +105,7 @@ print("=" * 50)
 
 print(gender_analysis.round(2).to_string(index=False))
 
-# =====================================
-# 4. 保存分析结果
-# =====================================
-
+#保存分析结果
 age_analysis.to_csv(
     PROJECT_ROOT / "data" / "processed" / "age_analysis.csv",
     index=False,
@@ -130,4 +118,4 @@ gender_analysis.to_csv(
     encoding="utf-8-sig"
 )
 
-print("\n用户群体分析完成！")
+print("\n用户群体分析完成!")

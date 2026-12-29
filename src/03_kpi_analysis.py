@@ -1,12 +1,8 @@
-
 import pandas as pd
 from pathlib import Path
 import numpy as np
 
-# =====================================
-# 1. 读取清洗后的数据
-# =====================================
-
+#读取清洗后的数据
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 INPUT_PATH = (
@@ -25,9 +21,7 @@ OUTPUT_PATH = (
 
 df = pd.read_csv(INPUT_PATH)
 
-# =====================================
-# 2. 计算广告核心指标
-# =====================================
+#计算广告核心指标
 
 # CTR：点击率
 df["CTR"] = np.where(
@@ -64,17 +58,11 @@ df["CPA"] = np.where(
     np.nan
 )
 
-# =====================================
-# 3. 格式化百分比
-# =====================================
-
+#格式化百分比
 df["CTR_pct"] = df["CTR"] * 100
 df["CVR_pct"] = df["CVR"] * 100
 
-# =====================================
-# 4. 查看整体广告表现
-# =====================================
-
+#查看整体广告表现
 total_impressions = df["Impressions"].sum()
 total_clicks = df["Clicks"].sum()
 total_spent = df["Spent"].sum()
@@ -108,21 +96,18 @@ print(f"总点击量：{total_clicks:,}")
 print(f"总广告花费：{total_spent:.2f}")
 print(f"总获批转化量：{total_approved:,}")
 
-print(f"整体 CTR：{overall_ctr:.2f}%")
-print(f"整体 CPC：{overall_cpc:.2f}")
-print(f"整体 CPM：{overall_cpm:.2f}")
-print(f"整体 CVR：{overall_cvr:.2f}%")
-print(f"整体 CPA：{overall_cpa:.2f}")
+print(f"整体 CTR:{overall_ctr:.2f}%")
+print(f"整体 CPC:{overall_cpc:.2f}")
+print(f"整体 CPM:{overall_cpm:.2f}")
+print(f"整体 CVR:{overall_cvr:.2f}%")
+print(f"整体 CPA:{overall_cpa:.2f}")
 
-# =====================================
-# 5. 保存结果
-# =====================================
-
+#保存结果
 df.to_csv(
     OUTPUT_PATH,
     index=False,
     encoding="utf-8-sig"
 )
 
-print("\n广告指标计算完成！")
+print("\n广告指标计算完成!")
 print("结果保存位置：", OUTPUT_PATH)
